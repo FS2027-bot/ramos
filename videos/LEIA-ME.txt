@@ -1,0 +1,9 @@
+Coloca aqui os videos (MP4, H.264, 10 a 30 s, abaixo de 5 MB, 720p) com estes nomes:
+
+  afluente.mp4
+  afluente-lafoes.mp4
+  juca-tinto.mp4
+  juca-loureiro.mp4
+
+Os nomes tem de coincidir com o campo "video" do content.json.
+(O GitHub nao guarda pastas vazias, por isso este ficheiro existe. Pode ser apagado depois.)
