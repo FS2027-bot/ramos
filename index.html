@@ -10,7 +10,8 @@
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 
   <style>
-    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; background: #111; }
+    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; }
+    #msg { max-width: 320px; min-height: 1.4em; margin: 0; font-size: 15px; line-height: 1.4; }
 
     #start {
       position: fixed; inset: 0; z-index: 1000;
@@ -67,7 +68,7 @@
   <div id="start">
     <p>Aponta a câmara ao rótulo da garrafa.</p>
     <button id="startBtn">Começar</button>
-    <small id="erro"></small>
+    <p id="msg"></p>
   </div>
 
   <!-- Escolha de versão (só para rótulos com variantes, como o Juca) -->
@@ -107,16 +108,57 @@
     const pausarCamara = () => { try { sistemaAR().pause(true); } catch (e) {} };
     const retomarCamara = () => { try { sistemaAR().unpause(); } catch (e) {} };
 
+    const estado = (texto, erro) => {
+      $('msg').textContent = texto;
+      $('msg').style.color = erro ? '#ff8a80' : '';
+    };
+    const falhou = (texto) => { estado(texto, true); $('startBtn').disabled = false; };
+
+    function mensagemCamara(e) {
+      switch (e && e.name) {
+        case 'NotAllowedError':
+        case 'SecurityError':
+          return 'O acesso à câmara foi recusado. Permite a câmara nas definições do site (ícone junto ao endereço) e toca em Começar outra vez.';
+        case 'NotFoundError':
+          return 'Não foi encontrada nenhuma câmara neste dispositivo.';
+        case 'NotReadableError':
+          return 'A câmara está a ser usada por outra aplicação ou separador (Teams, Zoom...). Fecha-a e tenta de novo.';
+        default:
+          return 'Não foi possível abrir a câmara (' + ((e && e.name) || 'erro desconhecido') + ').';
+      }
+    }
+
     async function iniciar() {
-      try {
-        const resp = await fetch('./content.json');
-        conteudos = (await resp.json()).vinhos;
-      } catch (e) {
-        $('erro').textContent = 'Não foi possível carregar content.json';
-        return;
+      $('startBtn').disabled = true;
+      const antiga = document.querySelector('a-scene');
+      if (antiga) antiga.remove();
+
+      // 1) A câmara só funciona em ligação segura (https)
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return falhou('Este endereço não permite usar a câmara. Abre o link https:// da página, não um ficheiro guardado no dispositivo.');
       }
 
-      // Um alvo por entrada, pela ordem de targets.mind (campo "alvo" do JSON)
+      // 2) Pedir a câmara já, ainda dentro do toque do utilizador
+      estado('A pedir acesso à câmara…');
+      try {
+        const fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        fluxo.getTracks().forEach(t => t.stop());
+      } catch (e) {
+        return falhou(mensagemCamara(e));
+      }
+
+      // 3) Conteúdos
+      estado('A carregar conteúdos…');
+      try {
+        const resp = await fetch('./content.json');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        conteudos = (await resp.json()).vinhos;
+      } catch (e) {
+        return falhou('Não foi possível carregar content.json (' + e.message + ').');
+      }
+
+      // 4) Reconhecimento: um alvo por entrada, pela ordem de targets.mind (campo "alvo")
+      estado('A carregar o reconhecimento…');
       const alvos = conteudos
         .map(v => `<a-entity mindar-image-target="targetIndex: ${v.alvo}" data-alvo="${v.alvo}"></a-entity>`)
         .join('');
@@ -130,12 +172,23 @@
         </a-scene>`);
 
       const cena = document.querySelector('a-scene');
-      cena.addEventListener('arReady', () => { tPronto = performance.now(); });
+      const espera = setTimeout(() => {
+        falhou('Está a demorar mais do que o normal. Verifica a ligação e se o ficheiro targets.mind existe no repositório.');
+      }, 20000);
+
+      cena.addEventListener('arReady', () => {
+        clearTimeout(espera);
+        tPronto = performance.now();
+        $('start').style.display = 'none';
+      });
+      cena.addEventListener('arError', () => {
+        clearTimeout(espera);
+        cena.remove();
+        falhou('Não foi possível iniciar o reconhecimento. Confirma que a câmara está permitida e que targets.mind existe no repositório.');
+      });
       cena.querySelectorAll('[mindar-image-target]').forEach(el => {
         el.addEventListener('targetFound', () => reconhecido(Number(el.dataset.alvo)));
       });
-
-      $('start').style.display = 'none';
     }
 
     function reconhecido(alvo) {
