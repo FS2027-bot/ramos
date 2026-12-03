@@ -1,4 +1,16 @@
 {
+  "abertura": {
+    "marca1": "JUCA",
+    "marca2": "AR",
+    "lema": "Vinho com história",
+    "cartao": "JUCA",
+    "produtor": "Constantino Ramos",
+    "titulo": "O rótulo é só\no começo.",
+    "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás do Juca.",
+    "botao": "Explorar com a câmara",
+    "demo": "Ver demonstração",
+    "aviso": "Beba com moderação · +18"
+  },
   "vinhos": [
     {
       "alvo": 0,
