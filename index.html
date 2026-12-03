@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rótulo AR</title>
 
-  <!-- Versões fixas -->
-  <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <!-- Bibliotecas guardadas no próprio repositório (A-Frame 1.5.0 e MindAR 1.2.5), sem depender de redes externas -->
+  <script src="./lib/aframe-v1.5.0.min.js"></script>
+  <script src="./lib/mindar-image-aframe.prod.js"></script>
 
   <style>
     body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; }
-    #msg { max-width: 320px; min-height: 1.4em; margin: 0; font-size: 15px; line-height: 1.4; }
+    #msg { max-width: 340px; word-break: break-word; min-height: 1.4em; margin: 0; font-size: 15px; line-height: 1.4; }
 
     #start {
       position: fixed; inset: 0; z-index: 1000;
@@ -99,6 +99,18 @@
   <script>
     // Acrescenta ?debug=1 ao endereço para ver o tempo de reconhecimento
     const debug = new URLSearchParams(location.search).has('debug');
+
+    // Guarda o último erro do browser, para o mostrar no ecrã se algo falhar
+    let ultimoErro = '';
+    window.addEventListener('error', (e) => { ultimoErro = e.message || ''; });
+    window.addEventListener('unhandledrejection', (e) => {
+      ultimoErro = String((e.reason && e.reason.message) || e.reason || '');
+    });
+    const consolaErro = console.error;
+    console.error = (...a) => {
+      ultimoErro = a.map(String).join(' ').slice(0, 200);
+      consolaErro.apply(console, a);
+    };
     const $ = (id) => document.getElementById(id);
     let conteudos = [];
     let aberto = false;
@@ -157,7 +169,27 @@
         return falhou('Não foi possível carregar content.json (' + e.message + ').');
       }
 
-      // 4) Reconhecimento: um alvo por entrada, pela ordem de targets.mind (campo "alvo")
+      // 4) Verificações antes de arrancar o reconhecimento
+      if (!window.AFRAME) {
+        return falhou('A biblioteca A-Frame não carregou. Confirma que a pasta lib/ foi carregada para o repositório, com o ficheiro aframe-v1.5.0.min.js.');
+      }
+      if (!AFRAME.systems || !AFRAME.systems['mindar-image-system']) {
+        return falhou('A biblioteca MindAR não carregou. Confirma que a pasta lib/ foi carregada para o repositório, com o ficheiro mindar-image-aframe.prod.js.');
+      }
+      const teste = document.createElement('canvas');
+      if (!(teste.getContext('webgl2') || teste.getContext('webgl'))) {
+        return falhou('Este browser não tem WebGL ativo. Ativa a aceleração por hardware nas definições do browser, ou usa outro browser.');
+      }
+      try {
+        const r = await fetch('./targets.mind');
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const bytes = (await r.arrayBuffer()).byteLength;
+        if (bytes < 1000) throw new Error('ficheiro com apenas ' + bytes + ' bytes');
+      } catch (e) {
+        return falhou('Não foi possível obter targets.mind (' + e.message + '). Confirma que está na raiz do repositório.');
+      }
+
+      // 5) Reconhecimento: um alvo por entrada, pela ordem de targets.mind (campo "alvo")
       estado('A carregar o reconhecimento…');
       const alvos = conteudos
         .map(v => `<a-entity mindar-image-target="targetIndex: ${v.alvo}" data-alvo="${v.alvo}"></a-entity>`)
@@ -173,7 +205,7 @@
 
       const cena = document.querySelector('a-scene');
       const espera = setTimeout(() => {
-        falhou('Está a demorar mais do que o normal. Verifica a ligação e se o ficheiro targets.mind existe no repositório.');
+        falhou('Está a demorar mais do que o normal.' + (ultimoErro ? ' Último erro do browser: ' + ultimoErro : ' Sem erro registado: tenta recarregar a página (Ctrl+F5).'));
       }, 20000);
 
       cena.addEventListener('arReady', () => {
@@ -184,7 +216,7 @@
       cena.addEventListener('arError', () => {
         clearTimeout(espera);
         cena.remove();
-        falhou('Não foi possível iniciar o reconhecimento. Confirma que a câmara está permitida e que targets.mind existe no repositório.');
+        falhou('Não foi possível iniciar o reconhecimento.' + (ultimoErro ? ' Último erro do browser: ' + ultimoErro : ''));
       });
       cena.querySelectorAll('[mindar-image-target]').forEach(el => {
         el.addEventListener('targetFound', () => reconhecido(Number(el.dataset.alvo)));
