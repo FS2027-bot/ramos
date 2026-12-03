@@ -59,6 +59,18 @@
           "video": "videos/juca-loureiro.mp4",
           "saberMais": ""
         }
+        {
+          "alvo": 3,
+          "id": "zafirah",
+          "rotulo": "Zafirah",
+          "cor": "#1f6a9a",
+          "nome": "Zafirah",
+          "casta": "Loureiro",
+          "regiao": "Sub-região Lima",
+          "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+          "video": "videos/zafirah.mp4",
+          "saberMais": ""
+        }
       ]
     }
   ]
