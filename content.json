@@ -1,4 +1,16 @@
 {
+  "abertura": {
+    "marca1": "JUCA",
+    "marca2": "AR",
+    "lema": "Vinho com história",
+    "cartao": "JUCA",
+    "produtor": "Constantino Ramos",
+    "titulo": "O rótulo é só\no começo.",
+    "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás do Juca.",
+    "botao": "Explorar com a câmara",
+    "demo": "Ver demonstração",
+    "aviso": "Beba com moderação · +18"
+  },
   "vinhos": [
     {
       "alvo": 0,
@@ -52,9 +64,9 @@
     {
       "alvo": 3,
       "id": "zafirah",
-      "nome": "Zafirah Lafões DOP 2024",
+      "nome": "Zafirah",
       "casta": "PREENCHER",
-      "regiao": "P.LIma (DOP)",
+      "regiao": "Vinho Verde",
       "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/zafirah.mp4",
       "saberMais": ""
