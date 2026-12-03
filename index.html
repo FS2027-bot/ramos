@@ -75,6 +75,33 @@
     #msg { min-height: 1.4em; margin: 10px 4px 0; font-size: 14px; line-height: 1.4; text-align: center; color: var(--suave); word-break: break-word; }
     .aviso { margin: auto 0 0; padding-top: 20px; text-align: center; font-size: 14px; color: #8a7c73; }
 
+    /* ---------- Ecrã da câmara: botão Voltar, etiqueta e enquadramento ---------- */
+    #camUI { position: fixed; inset: 0; z-index: 800; pointer-events: none; }
+    #voltar {
+      position: absolute; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 16px);
+      pointer-events: auto; padding: 14px 24px; border: 0; border-radius: 999px;
+      background: rgba(30, 26, 24, .72); color: #fff; font-size: 17px; font-family: inherit;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    #camDica {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+      max-width: 88vw; box-sizing: border-box; padding: 14px 26px; border-radius: 999px; white-space: nowrap;
+      background: rgba(30, 26, 24, .78); color: #fff; font-size: 17px; text-align: center;
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .enquadra {
+      position: absolute; left: 50%; top: 45%; width: min(62vw, 300px); aspect-ratio: 3 / 4;
+      transform: translate(-50%, -50%); animation: pulso 2.6s ease-in-out infinite;
+    }
+    .enquadra i { position: absolute; width: 34px; height: 34px; border: 0 solid var(--cobre); border-radius: 6px; }
+    .enquadra i:nth-child(1) { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+    .enquadra i:nth-child(2) { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+    .enquadra i:nth-child(3) { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+    .enquadra i:nth-child(4) { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+    @keyframes pulso { 0%, 100% { opacity: .95; } 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .enquadra { animation: none; } }
+
     /* ---------- Ecrãs sobrepostos à câmara: escolha e apresentação ---------- */
     .ecra {
       position: fixed; inset: 0; overflow-y: auto;
@@ -126,12 +153,12 @@
   <div id="start">
     <div class="abertura">
       <header>
-        <div class="marca"><span id="ab-marca1">VINHOS</span> <span id="ab-marca2">AR</span></div>
+        <div class="marca"><span id="ab-marca1">JUCA</span> <span id="ab-marca2">AR</span></div>
         <div class="lema" id="ab-lema">Vinho com história</div>
       </header>
 
       <div class="moldura" aria-hidden="true">
-        <div class="rotulo"><div class="faixa" id="ab-cartao">Verdes</div></div>
+        <div class="rotulo"><div class="faixa" id="ab-cartao">JUCA</div></div>
       </div>
 
       <p class="produtor" id="ab-produtor">Constantino Ramos</p>
@@ -145,6 +172,13 @@ o começo.</h1>
 
       <p class="aviso" id="ab-aviso">Beba com moderação · +18</p>
     </div>
+  </div>
+
+  <!-- Ecrã da câmara (aparece quando o reconhecimento está pronto) -->
+  <div id="camUI" hidden>
+    <button id="voltar" type="button">Voltar</button>
+    <div class="enquadra" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="camDica" role="status">Aponte a câmara ao rótulo</div>
   </div>
 
   <!-- Escolha de versão (rótulos com variantes, como o Juca) e lista da demonstração -->
@@ -323,6 +357,7 @@ o começo.</h1>
         clearTimeout(espera);
         tPronto = performance.now();
         $('start').style.display = 'none';
+        $('camUI').hidden = false;
       });
       cena.addEventListener('arError', () => {
         clearTimeout(espera);
@@ -332,6 +367,23 @@ o começo.</h1>
       cena.querySelectorAll('[mindar-image-target]').forEach(el => {
         el.addEventListener('targetFound', () => reconhecido(Number(el.dataset.alvo)));
       });
+    }
+
+    // ---------- Voltar da câmara para a abertura ----------
+    function voltarAbertura() {
+      try { sistemaAR().stop(); } catch (e) {}
+      // Liberta a câmara e limpa tudo o que o MindAR deixou no contentor
+      $('ar').querySelectorAll('video').forEach(v => {
+        try { if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop()); } catch (e) {}
+      });
+      $('ar').replaceChildren();
+      $('camUI').hidden = true;
+      $('debug').hidden = true;
+      aberto = false;
+      estado('');
+      $('startBtn').disabled = false;
+      $('start').style.display = '';
+      try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) {}
     }
 
     // ---------- Demonstração (sem câmara) ----------
@@ -425,6 +477,7 @@ o começo.</h1>
 
     $('startBtn').addEventListener('click', iniciar);
     $('demoBtn').addEventListener('click', abrirDemo);
+    $('voltar').addEventListener('click', voltarAbertura);
     $('fechar').addEventListener('click', fecharApresentacao);
     $('fecharEscolha').addEventListener('click', fecharEscolha);
   </script>
