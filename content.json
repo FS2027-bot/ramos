@@ -61,15 +61,13 @@
         },
         {
           "alvo": 3,
-          "id": "zafirah",
-          "rotulo": "Zafirah",
-          "cor": "#1f6a9a",
-          "nome": "Zafirah",
-          "casta": "Loureiro",
-          "regiao": "Sub-região Lima",
-          "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
-          "video": "videos/zafirah.mp4",
-          "saberMais": ""
+          "id": "afluente-alvarinho",
+          "nome": "Afluente Alvarinho 2024",
+          "casta": "Alvarinho",
+          "regiao": "Monção e Melgaço (Vinho Verde)",
+          "frase": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
+          "video": "videos/afluente.mp4",
+          "saberMais": "https://www.constantinoramos.pt/#afluente"
         }
       ]
     }
