@@ -22,6 +22,7 @@ O campo `alvo` do `content.json` corresponde à posição no `targets.mind`:
 | 0 | `alvos/0-afluente.png` | Afluente Alvarinho |
 | 1 | `alvos/1-afluente-lafoes.png` | Afluente Lafões |
 | 2 | `alvos/2-juca.png` | Juca (o utilizador escolhe Tinto ou Loureiro) |
+| 3 | `alvos/zafirah.png` | Zafirah (o utilizador escolhe Tinto ou Loureiro) |
 
 Se recompilares o `targets.mind`, carrega as imagens **por esta ordem**.
 
