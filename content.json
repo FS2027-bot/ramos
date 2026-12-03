@@ -15,7 +15,7 @@
     {
       "alvo": 0,
       "id": "afluente-alvarinho",
-      "nome": "Afluente Alvarinho 2024",
+      "nome": "Afluente Alvarinho",
       "casta": "Alvarinho",
       "regiao": "Monção e Melgaço (Vinho Verde)",
       "frase": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
@@ -30,7 +30,7 @@
       "regiao": "Lafões (DOP)",
       "frase": " Vinho fermentado com um pé de cuba feito na vinha, respeitando o tempo e o lugar.",
       "video": "videos/afluente-lafoes.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#afluente-lafoes"
     },
     {
       "alvo": 2,
@@ -42,11 +42,11 @@
           "rotulo": "Juca Tinto",
           "cor": "#c0392b",
           "nome": "Juca Tinto",
-          "casta": "PREENCHER",
-          "regiao": "PREENCHER",
-          "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+          "casta": "Loureiro",
+          "regiao": "Vale do Lima",
+          "frase": "Loureiro proveniente de uma vinha com mais de 20 anos em Bertiandos, na margem direita do rio Lima.",
           "video": "videos/juca-tinto.mp4",
-          "saberMais": ""
+          "saberMais": "https://www.constantinoramos.pt/#juca-loureiro"
         },
         {
           "id": "juca-loureiro",
@@ -54,10 +54,10 @@
           "cor": "#1f6a9a",
           "nome": "Juca Loureiro",
           "casta": "Loureiro",
-          "regiao": "Sub-região Lima",
-          "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+          "regiao": "Monção",
+          "frase": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô.",
           "video": "videos/juca-loureiro.mp4",
-          "saberMais": ""
+          "saberMais": "https://www.constantinoramos.pt/#juca"
         }
       ]
     },
@@ -67,9 +67,9 @@
       "nome": "Zafirah",
       "casta": "PREENCHER",
       "regiao": "Vinho Verde",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": "Zafirah procura remontar às antigas tradições dos vinhos tintos produzidos na região de Monção.",
       "video": "videos/zafirah.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#zafirah"
     }
   ]
 }
