@@ -9,6 +9,7 @@ Página WebAR (MindAR + A-Frame): a câmara reconhece o rótulo e abre uma apres
 | `index.html` | A página (código) |
 | `content.json` | Textos e vídeos de cada vinho |
 | `targets.mind` | Imagens que a câmara reconhece (3 alvos) |
+| `lib/` | Bibliotecas A-Frame 1.5.0 e MindAR 1.2.5 (licença MIT), guardadas aqui para não dependerem de redes externas |
 | `alvos/` | As imagens originais dos alvos, para recompilar mais tarde |
 | `videos/` | Os vídeos (**ainda por adicionar**, ver `videos/LEIA-ME.txt`) |
 
