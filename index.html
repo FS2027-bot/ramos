@@ -132,7 +132,8 @@
     .bola { width: 22px; height: 22px; border-radius: 50%; flex: none; }
 
     /* Apresentação */
-    video { width: 100%; max-height: 45vh; background: #000; border-radius: 12px; margin-top: 8px; }
+    /* Só o vídeo da apresentação: a regra não pode apanhar o vídeo da câmara do MindAR */
+    #vid { width: 100%; max-height: 45vh; background: #000; border-radius: 12px; margin-top: 8px; }
     #apresentacao h1 { font-size: 26px; margin: 18px 0 8px; }
     dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 14px; }
     dt { opacity: .6; }
@@ -153,12 +154,12 @@
   <div id="start">
     <div class="abertura">
       <header>
-        <div class="marca"><span id="ab-marca1">VINHOS</span> <span id="ab-marca2">AR</span></div>
+        <div class="marca"><span id="ab-marca1">JUCA</span> <span id="ab-marca2">AR</span></div>
         <div class="lema" id="ab-lema">Vinho com história</div>
       </header>
 
       <div class="moldura" aria-hidden="true">
-        <div class="rotulo"><div class="faixa" id="ab-cartao"></div></div>
+        <div class="rotulo"><div class="faixa" id="ab-cartao">JUCA</div></div>
       </div>
 
       <p class="produtor" id="ab-produtor">Constantino Ramos</p>
