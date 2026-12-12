@@ -1,45 +1,45 @@
-# Rótulo AR — protótipo (Constantino Ramos)
+# Rótulo AR — protótipo
 
-Página WebAR (MindAR + A-Frame): a câmara reconhece o rótulo e abre uma apresentação do vinho em ecrã completo.
+Experiência WebAR com MindAR e A-Frame. A pessoa aponta a câmara ao rótulo e abre a apresentação do vinho. A demonstração também permite ver os conteúdos sem câmara.
 
-## Conteúdo da pasta
+## Estado do material
 
-| Ficheiro | Para quê |
+Os textos e vídeos incluídos servem para verificar as funcionalidades. Substitui-os por conteúdos aprovados antes do lançamento. As imagens dos alvos também devem ser confirmadas com os rótulos finais e recompiladas em `targets.mind`.
+
+## Ficheiros
+
+| Ficheiro | Função |
 |---|---|
-| `index.html` | A página (código) |
-| `content.json` | Textos e vídeos de cada vinho |
-| `targets.mind` | Imagens que a câmara reconhece (3 alvos) |
-| `lib/` | Bibliotecas A-Frame 1.5.0 e MindAR 1.2.5 (licença MIT), guardadas aqui para não dependerem de redes externas |
-| `alvos/` | As imagens originais dos alvos, para recompilar mais tarde |
-| `videos/` | Os vídeos (**ainda por adicionar**, ver `videos/LEIA-ME.txt`) |
+| `index.html` | Interface, câmara, reconhecimento, vídeo e demonstração |
+| `content.json` | Conteúdo da abertura e dados de cada vinho |
+| `targets.mind` | Dados de reconhecimento das imagens |
+| `alvos/` | Imagens usadas para compilar os alvos |
+| `videos/` | Vídeos e, opcionalmente, ficheiros de legendas `.vtt` |
+| `lib/` | Bibliotecas A-Frame 1.5.0 e MindAR 1.2.5, com licenças |
 
-## Ordem dos alvos (importante)
+## Ordem atual dos alvos
 
-O campo `alvo` do `content.json` corresponde à posição no `targets.mind`:
+O campo `alvo` em `content.json` é o índice da imagem dentro de `targets.mind`. A ordem tem de coincidir:
 
-| alvo | Imagem | Vinho |
-|---|---|---|
+| Índice | Imagem | Conteúdo |
+|---:|---|---|
 | 0 | `alvos/0-afluente.png` | Afluente Alvarinho |
 | 1 | `alvos/1-afluente-lafoes.png` | Afluente Lafões |
-| 2 | `alvos/2-juca.png` | Juca (o utilizador escolhe Tinto ou Loureiro) |
-| 3 | `alvos/zafirah.png` | Zafirah (o utilizador escolhe Tinto ou Loureiro) |
+| 2 | `alvos/2-juca.png` | Juca; a pessoa escolhe Tinto ou Loureiro |
+| 3 | `alvos/3-zafirah.png` | Zafirah |
 
-Se recompilares o `targets.mind`, carrega as imagens **por esta ordem**.
+Ao substituir ou acrescentar rótulos, recompila `targets.mind` e atualiza os índices e nomes dos ficheiros em `content.json`.
+
+## Conteúdo por vinho
+
+Cada entrada pode ter `nome`, `casta`, `regiao`, `vinhas`, `frase`, `video` e `saberMais`. `vinhas` é uma lista com os nomes das vinhas ou parcelas de origem. O campo opcional `legendas` aponta para um ficheiro WebVTT, por exemplo `videos/afluente-pt.vtt`; `idiomaLegendas` pode indicar o idioma, como `pt` ou `en`.
+
+Sem vídeo ou se a reprodução falhar, a apresentação mantém os dados do vinho e mostra uma mensagem. As legendas devem ser sincronizadas com a fala e com sons relevantes.
 
 ## Publicar no GitHub Pages
 
-1. Cria um repositório público no GitHub (por exemplo `ar-rotulo`).
-2. **Add file → Upload files** e arrasta o **conteúdo** desta pasta (não a pasta em si), incluindo `alvos/` e `videos/`. Confirma com **Commit changes**.
-3. **Settings → Pages → Build and deployment**: *Deploy from a branch*, ramo `main`, pasta `/ (root)`. Grava.
-4. Ao fim de 1 a 2 minutos o endereço aparece nessa página: `https://<utilizador>.github.io/<repositório>/`
-5. Abre-o no telemóvel (precisa de HTTPS, que o GitHub Pages dá) e toca em **Começar**.
+1. Carrega o conteúdo desta pasta para a raiz do repositório, incluindo `alvos/`, `lib/` e `videos/`.
+2. Em **Settings → Pages**, escolhe *Deploy from a branch*, ramo `main` e pasta `/ (root)`.
+3. Abre o endereço HTTPS num telemóvel e confirma as permissões e o reconhecimento dos rótulos finais.
 
 Acrescenta `?debug=1` ao endereço para ver o tempo de reconhecimento.
-
-Limite do upload pelo browser: 25 MB por ficheiro.
-
-## Pontos a saber
-
-- O `targets.mind` foi compilado a partir das imagens em `alvos/`. O alvo do **Juca** é provisório: vem de uma prancha de design (com marcas de guia) e deve ser substituído pelo ficheiro final de impressão.
-- Para acrescentar um vinho: junta a imagem ao `targets.mind` (compilador online do MindAR, pela ordem), e acrescenta uma entrada ao `content.json` com o número `alvo` seguinte.
-- Alvos ainda por fazer: Zafirah e Zafirah Vinha da Rocha (faltam os ficheiros atuais em boa resolução).

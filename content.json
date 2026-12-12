@@ -18,6 +18,7 @@
       "nome": "Afluente Alvarinho",
       "casta": "Alvarinho",
       "regiao": "Monção e Melgaço (Vinho Verde)",
+      "vinhas": [],
       "frase": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
       "video": "videos/afluente.mp4",
       "saberMais": "https://www.constantinoramos.pt/#afluente"
@@ -28,6 +29,7 @@
       "nome": "Afluente Lafões DOP",
       "casta": "Arinto, Esgana Cão, Dona Branca",
       "regiao": "Lafões (DOP)",
+      "vinhas": [],
       "frase": " Vinho fermentado com um pé de cuba feito na vinha, respeitando o tempo e o lugar.",
       "video": "videos/afluente-lafoes.mp4",
       "saberMais": "https://www.constantinoramos.pt/#afluente-lafoes"
@@ -44,6 +46,7 @@
           "nome": "Juca Tinto",
           "casta": "Loureiro",
           "regiao": "Vale do Lima",
+          "vinhas": [],
           "frase": "Loureiro proveniente de uma vinha com mais de 20 anos em Bertiandos, na margem direita do rio Lima.",
           "video": "videos/juca-tinto.mp4",
           "saberMais": "https://www.constantinoramos.pt/#juca-loureiro"
@@ -55,6 +58,7 @@
           "nome": "Juca Loureiro",
           "casta": "Loureiro",
           "regiao": "Monção",
+          "vinhas": [],
           "frase": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô.",
           "video": "videos/juca-loureiro.mp4",
           "saberMais": "https://www.constantinoramos.pt/#juca"
@@ -67,6 +71,7 @@
       "nome": "Zafirah",
       "casta": "PREENCHER",
       "regiao": "Vinho Verde",
+      "vinhas": [],
       "frase": "Zafirah procura remontar às antigas tradições dos vinhos tintos produzidos na região de Monção.",
       "video": "videos/zafirah.mp4",
       "saberMais": "https://www.constantinoramos.pt/#zafirah"

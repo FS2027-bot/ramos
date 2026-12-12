@@ -195,10 +195,12 @@ o começo.</h1>
     <div class="cartao">
       <button id="fechar" class="fechar" aria-label="Fechar">✕</button>
       <video id="vid" playsinline controls preload="metadata"></video>
+      <p id="vidMsg" role="status" hidden></p>
       <h1 id="nome"></h1>
       <dl>
         <dt>Casta</dt><dd id="casta"></dd>
         <dt>Região</dt><dd id="regiao"></dd>
+        <dt id="vinhasTerm" hidden>Vinhas</dt><dd id="vinhas" hidden></dd>
       </dl>
       <p id="frase"></p>
       <a id="saberMais" hidden target="_blank" rel="noopener">Saber mais</a>
@@ -447,15 +449,58 @@ o começo.</h1>
       $('regiao').textContent = v.regiao || '';
       $('frase').textContent = v.frase || '';
 
+      const listaVinhas = Array.isArray(v.vinhas) ? v.vinhas.filter(Boolean) : (v.vinhas ? [v.vinhas] : []);
+      const textoVinhas = listaVinhas.join(' · ');
+      $('vinhas').textContent = textoVinhas;
+      $('vinhas').hidden = !textoVinhas;
+      $('vinhasTerm').hidden = !textoVinhas;
+
       const saber = $('saberMais');
       if (v.saberMais) { saber.href = v.saberMais; saber.hidden = false; } else { saber.hidden = true; }
 
       const video = $('vid');
-      video.src = v.video;
+      const avisoVideo = $('vidMsg');
+      video.pause();
+      video.onerror = null;
+      video.hidden = false;
+      avisoVideo.hidden = true;
+      video.removeAttribute('src');
+      video.querySelectorAll('track').forEach(track => track.remove());
+      video.load();
+
+      if (v.legendas) {
+        const track = document.createElement('track');
+        track.kind = 'captions';
+        track.srclang = v.idiomaLegendas || 'pt';
+        track.label = v.idiomaLegendas === 'en' ? 'English' : 'Português';
+        track.src = v.legendas;
+        track.default = true;
+        video.append(track);
+      }
+
+      if (v.video) {
+        video.onerror = () => {
+          video.hidden = true;
+          avisoVideo.textContent = 'Vídeo indisponível neste momento. Veja os dados do vinho abaixo.';
+          avisoVideo.hidden = false;
+        };
+        video.src = v.video;
+      } else {
+        video.hidden = true;
+        avisoVideo.textContent = 'Vídeo ainda não disponível. Veja os dados do vinho abaixo.';
+        avisoVideo.hidden = false;
+      }
       $('apresentacao').hidden = false;
       // Se o browser bloquear o arranque automático, o utilizador toca em play
-      const p = video.play();
-      if (p && p.catch) p.catch(() => {});
+      if (v.video) {
+        const p = video.play();
+        if (p && p.catch) p.catch((e) => {
+          if (e && e.name === 'NotAllowedError' && !video.error) {
+            avisoVideo.textContent = 'A reprodução automática foi bloqueada. Toque em reproduzir.';
+            avisoVideo.hidden = false;
+          }
+        });
+      }
     }
 
     function fecharApresentacao() {
