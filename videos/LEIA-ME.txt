@@ -1,15 +1,11 @@
-Os videos nesta pasta sao ficheiros de verificacao do prototipo, nao conteudo final.
-Substitui-os pelos videos aprovados, mantendo os nomes usados em content.json.
+Coloca aqui os videos (MP4, H.264, 10 a 30 s, abaixo de 5 MB, 720p, de preferencia na vertical) com estes nomes:
 
-Formato recomendado: MP4 (H.264), 10 a 30 segundos, 720p e otimizado para telemovel.
-Como meta de entrega, tenta manter cada ficheiro abaixo de 5 MB sem comprometer a imagem.
-
-Ficheiros referenciados atualmente:
   afluente.mp4
   afluente-lafoes.mp4
+  zafirah.mp4
+  zafirah-vinha-da-rocha.mp4
   juca-tinto.mp4
   juca-loureiro.mp4
-  zafirah.mp4 (ainda nao incluido; a pagina mostra o texto se o video faltar)
 
-Legendas sao opcionais. Para as usar, coloca um ficheiro WebVTT nesta pasta e indica o
-caminho no campo "legendas" da entrada do vinho em content.json.
+Os nomes tem de coincidir com o campo "video" do content.json.
+(O GitHub nao guarda pastas vazias, por isso este ficheiro existe. Pode ser apagado depois.)

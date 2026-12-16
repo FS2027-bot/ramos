@@ -32,7 +32,7 @@
     .abertura {
       box-sizing: border-box; min-height: 100%; max-width: 460px; margin: 0 auto;
       display: flex; flex-direction: column;
-      padding: calc(env(safe-area-inset-top, 0px) + 22px) 24px calc(env(safe-area-inset-bottom, 0px) + 18px);
+      padding: calc(env(safe-area-inset-top, 0px) + 22px) 24px calc(env(safe-area-inset-bottom, 0px) + 40px);
     }
     .abertura header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .marca { font-size: 15px; font-weight: 800; letter-spacing: .22em; margin-top: 6px; }
@@ -74,6 +74,14 @@
     #demoBtn:disabled { opacity: .6; }
     #msg { min-height: 1.4em; margin: 10px 4px 0; font-size: 14px; line-height: 1.4; text-align: center; color: var(--suave); word-break: break-word; }
     .aviso { margin: auto 0 0; padding-top: 20px; text-align: center; font-size: 14px; color: #8a7c73; }
+
+    /* Versão da aplicação: guia de teste, no canto inferior direito do ecrã principal */
+    #versao {
+      position: fixed; right: 14px; bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+      font-size: 11px; letter-spacing: .04em; color: #8a7c73; opacity: .85; pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    #versao.alerta { color: #ffb74d; }
 
     /* ---------- Ecrã da câmara: botão Voltar, etiqueta e enquadramento ---------- */
     #camUI { position: fixed; inset: 0; z-index: 800; pointer-events: none; }
@@ -154,18 +162,18 @@
   <div id="start">
     <div class="abertura">
       <header>
-        <div class="marca"><span id="ab-marca1">VERDES</span> <span id="ab-marca2">AR</span></div>
+        <div class="marca"><span id="ab-marca1">JUCA</span> <span id="ab-marca2">AR</span></div>
         <div class="lema" id="ab-lema">Vinho com história</div>
       </header>
 
       <div class="moldura" aria-hidden="true">
-        <div class="rotulo"><div class="faixa" id="ab-cartao"></div></div>
+        <div class="rotulo"><div class="faixa" id="ab-cartao">JUCA</div></div>
       </div>
 
       <p class="produtor" id="ab-produtor">Constantino Ramos</p>
       <h1 class="ab-titulo" id="ab-titulo">O rótulo é só
 o começo.</h1>
-      <p class="texto" id="ab-texto">Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás do Vinho.</p>
+      <p class="texto" id="ab-texto">Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás do Juca.</p>
 
       <button id="startBtn">Explorar com a câmara</button>
       <button id="demoBtn">Ver demonstração</button>
@@ -173,6 +181,7 @@ o começo.</h1>
 
       <p class="aviso" id="ab-aviso">Beba com moderação · +18</p>
     </div>
+    <div id="versao" aria-label="Versão da aplicação"></div>
   </div>
 
   <!-- Ecrã da câmara (aparece quando o reconhecimento está pronto) -->
@@ -195,12 +204,10 @@ o começo.</h1>
     <div class="cartao">
       <button id="fechar" class="fechar" aria-label="Fechar">✕</button>
       <video id="vid" playsinline controls preload="metadata"></video>
-      <p id="vidMsg" role="status" hidden></p>
       <h1 id="nome"></h1>
       <dl>
         <dt>Casta</dt><dd id="casta"></dd>
         <dt>Região</dt><dd id="regiao"></dd>
-        <dt id="vinhasTerm" hidden>Vinhas</dt><dd id="vinhas" hidden></dd>
       </dl>
       <p id="frase"></p>
       <a id="saberMais" hidden target="_blank" rel="noopener">Saber mais</a>
@@ -230,6 +237,19 @@ o começo.</h1>
     let aberto = false;
     let modoDemo = false;
     let tPronto = 0;
+    let verificacaoCor = [];   // alvos cuja identificação final depende da cor (ex.: as duas versões do Juca)
+
+    // Versão da aplicação (mudar a cada atualização). A dos dados vem do content.json:
+    // se forem diferentes, o browser está a usar ficheiros de versões diferentes (cache).
+    const VERSAO = '1.1.0';
+    function mostrarVersao(versaoDados) {
+      const el = $('versao');
+      if (!el) return;
+      const diferente = versaoDados && versaoDados !== VERSAO;
+      el.textContent = 'v' + VERSAO + (versaoDados ? ' · dados ' + versaoDados + (diferente ? ' ≠' : '') : '');
+      el.classList.toggle('alerta', !!diferente);
+    }
+    mostrarVersao('');
 
     const sistemaAR = () => document.querySelector('a-scene').systems['mindar-image-system'];
     const pausarCamara = () => { try { sistemaAR().pause(true); } catch (e) {} };
@@ -256,7 +276,9 @@ o começo.</h1>
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           const dados = await resp.json();
           conteudos = dados.vinhos || [];
+          verificacaoCor = dados.verificacao_cor || [];
           aplicarAbertura(dados.abertura);
+          mostrarVersao(dados.versao || '');
         })().catch((e) => { promessaConteudos = null; throw e; });
       }
       return promessaConteudos;
@@ -408,20 +430,80 @@ o começo.</h1>
     }
 
     // ---------- Reconhecimento, escolha de versão e apresentação ----------
+    // ---------- Verificação por cor (para rótulos iguais em tons de cinzento) ----------
+    // O reconhecimento de imagem ignora a cor, por isso duas versões que só diferem na cor (Juca vermelho e azul)
+    // são confundidas. Medimos a percentagem de píxeis de vermelho e de azul vivos na janela central da câmara.
+    const COR = { satMin: 0.70, brilhoMin: 0.20, vermMin: 1.5, azulMin: 0.3, vermMaxOutra: 1.0, max: 40 };
+
+    // rgba: Uint8ClampedArray (R, G, B, A, ...). Devolve a percentagem de píxeis vivos de cada cor.
+    function partilhasCor(rgba) {
+      let verm = 0, azul = 0;
+      const total = rgba.length / 4;
+      for (let i = 0; i < rgba.length; i += 4) {
+        const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        if (max === 0) continue;
+        const sat = (max - min) / max, brilho = max / 255;
+        if (sat < COR.satMin || brilho < COR.brilhoMin) continue;
+        const d = max - min;
+        let hue = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        hue = (hue * 60 + 360) % 360;
+        if (hue <= 16 || hue >= 344) verm++;
+        else if (hue >= 175 && hue <= 225) azul++;
+      }
+      return { vermelho: 100 * verm / total, azul: 100 * azul / total };
+    }
+
+    // Decide qual dos membros (entradas com "cor_viva") corresponde às partilhas medidas; null se não houver certeza
+    function decidirPorCor(p, membros) {
+      let cor = null;
+      if (p.vermelho >= COR.vermMin && p.vermelho <= COR.max && p.azul < COR.azulMin) cor = 'vermelho';
+      else if (p.azul >= COR.azulMin && p.azul <= COR.max && p.vermelho < COR.vermMaxOutra) cor = 'azul';
+      return cor ? (membros.find(m => m.cor_viva === cor) || null) : null;
+    }
+
+    // Lê a janela central (60% x 60%) do vídeo da câmara
+    function amostrarCamara() {
+      try {
+        const video = $('ar').querySelector('video');
+        if (!video || !video.videoWidth) return null;
+        const w = 96, h = 72;
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        const vw = video.videoWidth, vh = video.videoHeight;
+        ctx.drawImage(video, vw * 0.2, vh * 0.2, vw * 0.6, vh * 0.6, 0, 0, w, h);
+        return partilhasCor(ctx.getImageData(0, 0, w, h).data);
+      } catch (e) { return null; }
+    }
+
+    // ---------- Reconhecimento, escolha de versão e apresentação ----------
     function reconhecido(alvo) {
       if (aberto || modoDemo) return;
       const v = conteudos.find(c => c.alvo === alvo);
       if (!v) return;
       aberto = true;
 
-      if (debug && tPronto) {
+      // Rótulos que só diferem na cor: confirma pela cor; se não houver certeza, pergunta ao utilizador
+      let decisao = null, membros = null, partilhas = null;
+      if (verificacaoCor.includes(alvo)) {
+        membros = conteudos.filter(c => verificacaoCor.includes(c.alvo));
+        partilhas = amostrarCamara();
+        decisao = partilhas ? decidirPorCor(partilhas, membros) : null;
+      }
+
+      if (debug) {
         const d = $('debug');
         d.hidden = false;
-        d.textContent = `Reconhecido em ${((performance.now() - tPronto) / 1000).toFixed(1)} s`;
+        const tempo = tPronto ? ((performance.now() - tPronto) / 1000).toFixed(1) + ' s' : '?';
+        d.textContent = `alvo ${alvo} em ${tempo}` + (partilhas
+          ? ` · vermelho ${partilhas.vermelho.toFixed(1)}% · azul ${partilhas.azul.toFixed(1)}% → ${decisao ? decisao.nome : 'incerto, pergunta'}`
+          : '');
       }
 
       pausarCamara();
-      if (v.variantes && v.variantes.length) mostrarLista(v.pergunta || 'Que versão tens na mão?', v.variantes);
+      if (decisao) apresentar(decisao);
+      else if (membros) mostrarLista(v.pergunta || 'Que versão tens na mão?', membros);
+      else if (v.variantes && v.variantes.length) mostrarLista(v.pergunta || 'Que versão tens na mão?', v.variantes);
       else apresentar(v);
     }
 
@@ -449,58 +531,15 @@ o começo.</h1>
       $('regiao').textContent = v.regiao || '';
       $('frase').textContent = v.frase || '';
 
-      const listaVinhas = Array.isArray(v.vinhas) ? v.vinhas.filter(Boolean) : (v.vinhas ? [v.vinhas] : []);
-      const textoVinhas = listaVinhas.join(' · ');
-      $('vinhas').textContent = textoVinhas;
-      $('vinhas').hidden = !textoVinhas;
-      $('vinhasTerm').hidden = !textoVinhas;
-
       const saber = $('saberMais');
       if (v.saberMais) { saber.href = v.saberMais; saber.hidden = false; } else { saber.hidden = true; }
 
       const video = $('vid');
-      const avisoVideo = $('vidMsg');
-      video.pause();
-      video.onerror = null;
-      video.hidden = false;
-      avisoVideo.hidden = true;
-      video.removeAttribute('src');
-      video.querySelectorAll('track').forEach(track => track.remove());
-      video.load();
-
-      if (v.legendas) {
-        const track = document.createElement('track');
-        track.kind = 'captions';
-        track.srclang = v.idiomaLegendas || 'pt';
-        track.label = v.idiomaLegendas === 'en' ? 'English' : 'Português';
-        track.src = v.legendas;
-        track.default = true;
-        video.append(track);
-      }
-
-      if (v.video) {
-        video.onerror = () => {
-          video.hidden = true;
-          avisoVideo.textContent = 'Vídeo indisponível neste momento. Veja os dados do vinho abaixo.';
-          avisoVideo.hidden = false;
-        };
-        video.src = v.video;
-      } else {
-        video.hidden = true;
-        avisoVideo.textContent = 'Vídeo ainda não disponível. Veja os dados do vinho abaixo.';
-        avisoVideo.hidden = false;
-      }
+      video.src = v.video;
       $('apresentacao').hidden = false;
       // Se o browser bloquear o arranque automático, o utilizador toca em play
-      if (v.video) {
-        const p = video.play();
-        if (p && p.catch) p.catch((e) => {
-          if (e && e.name === 'NotAllowedError' && !video.error) {
-            avisoVideo.textContent = 'A reprodução automática foi bloqueada. Toque em reproduzir.';
-            avisoVideo.hidden = false;
-          }
-        });
-      }
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
     }
 
     function fecharApresentacao() {

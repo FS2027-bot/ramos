@@ -1,12 +1,17 @@
 {
+  "versao": "1.1.0",
+  "verificacao_cor": [
+    4,
+    5
+  ],
   "abertura": {
-    "marca1": "VERDES",
+    "marca1": "JUCA",
     "marca2": "AR",
     "lema": "Vinho com história",
-    "cartao": "",
+    "cartao": "JUCA",
     "produtor": "Constantino Ramos",
     "titulo": "O rótulo é só\no começo.",
-    "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás do Vinho.",
+    "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás do Juca.",
     "botao": "Explorar com a câmara",
     "demo": "Ver demonstração",
     "aviso": "Beba com moderação · +18"
@@ -15,10 +20,9 @@
     {
       "alvo": 0,
       "id": "afluente-alvarinho",
-      "nome": "Afluente Alvarinho",
+      "nome": "Afluente Alvarinho 2024",
       "casta": "Alvarinho",
       "regiao": "Monção e Melgaço (Vinho Verde)",
-      "vinhas": [],
       "frase": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
       "video": "videos/afluente.mp4",
       "saberMais": "https://www.constantinoramos.pt/#afluente"
@@ -26,55 +30,60 @@
     {
       "alvo": 1,
       "id": "afluente-lafoes",
-      "nome": "Afluente Lafões DOP",
-      "casta": "Arinto, Esgana Cão, Dona Branca",
+      "nome": "Afluente Lafões DOP 2024",
+      "casta": "PREENCHER",
       "regiao": "Lafões (DOP)",
-      "vinhas": [],
-      "frase": " Vinho fermentado com um pé de cuba feito na vinha, respeitando o tempo e o lugar.",
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/afluente-lafoes.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#afluente-lafoes"
+      "saberMais": ""
     },
     {
       "alvo": 2,
-      "id": "juca",
-      "pergunta": "Que versão tens na mão?",
-      "variantes": [
-        {
-          "id": "juca-tinto",
-          "rotulo": "Juca Tinto",
-          "cor": "#c0392b",
-          "nome": "Juca Tinto",
-          "casta": "Loureiro",
-          "regiao": "Vale do Lima",
-          "vinhas": [],
-          "frase": "Loureiro proveniente de uma vinha com mais de 20 anos em Bertiandos, na margem direita do rio Lima.",
-          "video": "videos/juca-tinto.mp4",
-          "saberMais": "https://www.constantinoramos.pt/#juca-loureiro"
-        },
-        {
-          "id": "juca-loureiro",
-          "rotulo": "Juca Loureiro",
-          "cor": "#1f6a9a",
-          "nome": "Juca Loureiro",
-          "casta": "Loureiro",
-          "regiao": "Monção",
-          "vinhas": [],
-          "frase": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô.",
-          "video": "videos/juca-loureiro.mp4",
-          "saberMais": "https://www.constantinoramos.pt/#juca"
-        }
-      ]
-    },
-    {
-      "alvo": 3,
       "id": "zafirah",
       "nome": "Zafirah",
       "casta": "PREENCHER",
       "regiao": "Vinho Verde",
-      "vinhas": [],
-      "frase": "Zafirah procura remontar às antigas tradições dos vinhos tintos produzidos na região de Monção.",
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/zafirah.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#zafirah"
+      "saberMais": ""
+    },
+    {
+      "alvo": 3,
+      "id": "zafirah-vinha-da-rocha",
+      "nome": "Zafirah Vinha da Rocha",
+      "casta": "PREENCHER",
+      "regiao": "Monção e Melgaço (Vinho Verde)",
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "video": "videos/zafirah-vinha-da-rocha.mp4",
+      "saberMais": ""
+    },
+    {
+      "alvo": 4,
+      "id": "juca-tinto",
+      "pergunta": "Que versão tens na mão?",
+      "rotulo": "Juca Tinto",
+      "cor": "#c0392b",
+      "cor_viva": "vermelho",
+      "nome": "Juca Tinto",
+      "casta": "PREENCHER",
+      "regiao": "PREENCHER",
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "video": "videos/juca-tinto.mp4",
+      "saberMais": ""
+    },
+    {
+      "alvo": 5,
+      "id": "juca-loureiro",
+      "pergunta": "Que versão tens na mão?",
+      "rotulo": "Juca Loureiro",
+      "cor": "#1f6a9a",
+      "cor_viva": "azul",
+      "nome": "Juca Loureiro",
+      "casta": "Loureiro",
+      "regiao": "Sub-região Lima",
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "video": "videos/juca-loureiro.mp4",
+      "saberMais": ""
     }
   ]
 }
