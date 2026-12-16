@@ -20,7 +20,7 @@
     {
       "alvo": 0,
       "id": "afluente-alvarinho",
-      "nome": "Afluente Alvarinho 2024",
+      "nome": "Afluente Alvarinho",
       "casta": "Alvarinho",
       "regiao": "Monção e Melgaço (Vinho Verde)",
       "frase": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
@@ -33,29 +33,29 @@
       "nome": "Afluente Lafões DOP 2024",
       "casta": "PREENCHER",
       "regiao": "Lafões (DOP)",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": "Vinho fermentado com um pé de cuba feito na vinha, respeitando o tempo eo lugar. Um branco austero, de acidez firme e caráter granítico, como a terra.",
       "video": "videos/afluente-lafoes.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#afluente-lafoes"
     },
     {
       "alvo": 2,
       "id": "zafirah",
       "nome": "Zafirah",
-      "casta": "PREENCHER",
+      "casta": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
       "regiao": "Vinho Verde",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": "Vinho de lote onde a casta Alvarelhão é rainha, mas bem secundada por Borraçal, Pedral, Espadeiro e um pouco de Vinhão. Uvas colhidas manualmente em pequenas caixas, com uma grande seleção logo na vinha.",
       "video": "videos/zafirah.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#zafirah"
     },
     {
       "alvo": 3,
       "id": "zafirah-vinha-da-rocha",
       "nome": "Zafirah Vinha da Rocha",
-      "casta": "PREENCHER",
+      "casta": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
       "regiao": "Monção e Melgaço (Vinho Verde)",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": "A “Vinha da Rocha” encontra-se na aldeia de Riba de Mouro e é um field blend de várias castas locais plantada a 200 metros de altitude. Numa zona com intensa exposição poente e solos de origem granítica é um local especial.",
       "video": "videos/zafirah-vinha-da-rocha.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#vinha-da-rocha"
     },
     {
       "alvo": 4,
@@ -65,11 +65,11 @@
       "cor": "#c0392b",
       "cor_viva": "vermelho",
       "nome": "Juca Tinto",
-      "casta": "PREENCHER",
-      "regiao": "PREENCHER",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "casta": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
+      "regiao": "Monção",
+      "frase": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô. Foi este o mote para o início de mais esta aventura nos tintos de Monção.",
       "video": "videos/juca-tinto.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#juca"
     },
     {
       "alvo": 5,
@@ -81,9 +81,9 @@
       "nome": "Juca Loureiro",
       "casta": "Loureiro",
       "regiao": "Sub-região Lima",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": "Nariz direto e definido, dominado por notas cítricas de lima e limão, acompanhadas por um registo fresco de menta e um ligeiro toque de ananás. Na boca apresenta acidez vincada, com perfil fresco e tenso, onde sobressaem novamente os cítricos, suportados por nuances minerais de pedra molhada.",
       "video": "videos/juca-loureiro.mp4",
-      "saberMais": ""
+      "saberMais": "https://www.constantinoramos.pt/#juca-loureiro"
     }
   ]
 }
