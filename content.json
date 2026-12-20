@@ -9,7 +9,7 @@
       "marca1": "Verdes",
       "marca2": "AR",
       "lema": "Vinho com história",
-      "cartao": "CR",
+      "cartao": "",
       "produtor": "Constantino Ramos",
       "titulo": "O rótulo é só\no começo.",
       "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás dos Vinhos Verdes.",
@@ -21,7 +21,7 @@
       "marca1": "Verdes",
       "marca2": "AR",
       "lema": "Wine with a story",
-      "cartao": "CR",
+      "cartao": "",
       "produtor": "Constantino Ramos",
       "titulo": "The label is\njust the beginning.",
       "texto": "Point the camera at the bottle and discover the place, the grape and the story behind Vinhos Verdes.",
@@ -33,7 +33,7 @@
       "marca1": "Verdes",
       "marca2": "AR",
       "lema": "物語のあるワイン",
-      "cartao": "CR",
+      "cartao": "",
       "produtor": "Constantino Ramos",
       "titulo": "ラベルは\nほんの入り口。",
       "texto": "ボトルにカメラを向けて、産地、ぶどう品種、そしてヴィーニョ・ヴェルデの背景にあるストーリーをご覧ください。",
@@ -58,8 +58,8 @@
         "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
       },
       "frase": {
-        "pt": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
-        "en": "A dry, tense Alvarinho with firm acidity and a mineral character. Light, direct and made for drinking.",
+        "pt": "Aroma expressivo e aberto, com notas de especiarias, sobretudo canela, frutos secos, favo de mel e um subtil lado petrolado. Na boca combina frescura e untuosidade, com grande concentração de sabor. ",
+        "en": "From a Melgaço vineyard at 200m, this is restrained, with tightly wound al dente apricot fruit, struck match, saline and whetstone minerality. Pillowy lees wed to lively, mouthwatering acidity make for a compelling delivery.",
         "ja": "引き締まった辛口のアルバリーニョ。しっかりとした酸とミネラル感があり、軽やかでまっすぐ、飲むためのワインです。"
       },
       "video": "videos/afluente.mp4",
@@ -69,13 +69,21 @@
       "alvo": 1,
       "id": "afluente-lafoes",
       "nome": "Afluente Lafões DOP 2024",
-      "casta": "PREENCHER",
+      "casta": {
+        "pt": "Arinto, Esgana Cão, Dona Branca",
+        "en": "Arinto, Esgana Cão, Dona Branca",
+        "ja": "afluente-lafoes (ラフォエス支流)"
+      },
       "regiao": {
-        "pt": "Lafões (DOP)",
-        "en": "Lafões (PDO)",
+        "pt": "Lafões, onde nasci e cresci, é a minha raiz, o lugar que me moldou.",
+        "en": "Lafões, where I was born and raised, is my root—the place that shaped me.",
         "ja": "Lafões（DOP）"
       },
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": {
+        "pt": "No nariz revela notas florais e verdes, raspa de toranja, um ligeiro toque de cera e uma mineralidade marcada, com sensação de pedra molhada e um carácter austero. Na boca é muito fresco, com uma tensão bem definida e uma estrutura firme que lhe dá profundidade.",
+        "en": "A fresh, restrained nose of grapefruit zest and austere, wet-stone minerality. The palate is direct and medium- to full-bodied, slightly chewy yet lifted by bright acidity. Very persistent, opening with charm.",
+        "ja": "グレープフルーツの皮を思わせるフレッシュで控えめな香りに、濡れた石のような硬質なミネラル感が重なる。味わいはストレートで、ミディアムからフルボディ。やや噛み応えのある質感がありつつも、鮮やかな酸が全体を引き立てている。余韻は非常に長く、時間が経つにつれて魅力が開いていく."
+      },
       "video": "videos/afluente-lafoes.mp4",
       "saberMais": ""
     },
@@ -83,11 +91,15 @@
       "alvo": 2,
       "id": "zafirah",
       "nome": "Zafirah",
-      "casta": "PREENCHER",
+      "casta": {
+        "pt": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "en": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "ja": "アルバリーニョ"
+      },
       "regiao": {
         "pt": "Vinho Verde",
         "en": "Vinho Verde",
-        "ja": "ヴィーニョ・ヴェルデ"
+        "ja": "Zafirah (ザフィラ)"
       },
       "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/zafirah.mp4",
@@ -96,14 +108,22 @@
     {
       "alvo": 3,
       "id": "zafirah-vinha-da-rocha",
-      "nome": "Zafirah Vinha da Rocha",
-      "casta": "PREENCHER",
+      "nome": "zafirah-vinha-da-rocha",
+      "casta": {
+        "pt": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "en": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "ja": "アルバレリャン、ボラサル、カイニョ、エスパデイロ、ビニョン"
+      },
       "regiao": {
         "pt": "Monção e Melgaço (Vinho Verde)",
         "en": "Monção e Melgaço (Vinho Verde)",
         "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
       },
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": {
+        "pt": "A “Vinha da Rocha” encontra-se na aldeia de Riba de Mouro e é um field blend de várias castas locais plantada a 200 metros de altitude.",
+        "en": "Very fresh and taut with redcurrant and red cherry fruit with good acidity. Linear and precise with a supple, slightly sappy edge. Really pure and fine with lovely focus and delicacy. Nice precision here.",
+        "ja": "「ヴィーニャ・ダ・ローシャ」はリバ・デ・モウロ村に位置しており、標高200メートルの地に植えられた、地元の様々なブドウ品種の混植（フィールド・ブレンド）から成っています。"
+      },
       "video": "videos/zafirah-vinha-da-rocha.mp4",
       "saberMais": ""
     },
@@ -114,9 +134,21 @@
       "cor": "#c0392b",
       "cor_viva": "vermelho",
       "nome": "Juca Tinto",
-      "casta": "PREENCHER",
-      "regiao": "PREENCHER",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "casta": {
+        "pt": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
+        "en": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
+        "ja": "ブランセーリョ、カイニョ、エスパデイロ、ビニョン、ボラサル"
+      },
+      "regiao": {
+        "pt": "Riba - Melgaço",
+        "en": "Riba - Melgaço",
+        "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
+      },
+      "frase": {
+        "pt": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô. Foi este o mote para o início de mais esta aventura nos tintos de Monção. Usando duas pequenas vinhas centenárias.",
+        "en": "JUCA was the bandmaster of the village of Riba de Mouro; JUCA made wine; JUCA was the grandfather. This served as the inspiration for the beginning of yet another adventure into the red wines of Monção, utilizing two small, century-old vineyards.",
+        "ja": "ジュカはリバ・デ・モウロ村のバンドマスターであり、ワインの造り手でもありました。そして、彼は祖父でもありました。この存在が、モンサンの赤ワインをめぐる新たな冒険のきっかけとなりました。その舞台となるのは、樹齢100年を超える小さなブドウ畑2区画です。"
+      },
       "video": "videos/juca-tinto.mp4",
       "saberMais": ""
     },
@@ -137,7 +169,11 @@
         "en": "Lima sub-region",
         "ja": "Lima地区"
       },
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": {
+        "pt": "Loureiro proveniente de uma vinha com mais de 20 anos em Bertiandos, na margem direita do rio Lima. Maceração pelicular de cerca de 4h por forma a extrair mais componentes varietais da casta seguido de fermentação em inox por forma a promover e manter a pureza aromática da casta.",
+        "en": "Scented with classic Loureiro aromas of laurel plus a touch of pear. A subtle beauty of pure, scented fruit. Elegant, refined, creamy. Intense pear and laurel on the palate. Terrific wine with a sour-fresh finish. Pure, taut and intense.",
+        "ja": "リマ川の右岸、ベルティアンドスにある樹齢20年以上のブドウ畑から収穫されたロウレイロを使用しています。ブドウは、この品種特有の成分をより多く抽出するために約4時間果皮とともに浸漬（スキン・マセレーション）され、その後、ステンレス・タンクで発酵させることで、ブドウ本来の純粋な香りを引き出し、それを保持しています。"
+      },
       "video": "videos/juca-loureiro.mp4",
       "saberMais": ""
     }
