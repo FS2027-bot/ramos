@@ -1,29 +1,67 @@
 {
-  "versao": "1.1.0",
+  "versao": "1.2.0",
   "verificacao_cor": [
     4,
     5
   ],
   "abertura": {
-    "marca1": "Verdes",
-    "marca2": "AR",
-    "lema": "Vinho com história",
-    "cartao": "CR",
-    "produtor": "Constantino Ramos",
-    "titulo": "O rótulo é só\no começo.",
-    "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás dos Vinhos Verdes.",
-    "botao": "Explorar com a câmara",
-    "demo": "Ver demonstração",
-    "aviso": "Beba com moderação · +18"
+    "pt": {
+      "marca1": "Verdes",
+      "marca2": "AR",
+      "lema": "Vinho com história",
+      "cartao": "CR",
+      "produtor": "Constantino Ramos",
+      "titulo": "O rótulo é só\no começo.",
+      "texto": "Aproxime a câmara da garrafa e descubra o lugar, a casta e a história por detrás dos Vinhos Verdes.",
+      "botao": "Explorar com a câmara",
+      "demo": "Ver demonstração",
+      "aviso": "Beba com moderação · +18"
+    },
+    "en": {
+      "marca1": "Verdes",
+      "marca2": "AR",
+      "lema": "Wine with a story",
+      "cartao": "CR",
+      "produtor": "Constantino Ramos",
+      "titulo": "The label is\njust the beginning.",
+      "texto": "Point the camera at the bottle and discover the place, the grape and the story behind Vinhos Verdes.",
+      "botao": "Explore with the camera",
+      "demo": "See a demo",
+      "aviso": "Please drink responsibly · 18+"
+    },
+    "ja": {
+      "marca1": "Verdes",
+      "marca2": "AR",
+      "lema": "物語のあるワイン",
+      "cartao": "CR",
+      "produtor": "Constantino Ramos",
+      "titulo": "ラベルは\nほんの入り口。",
+      "texto": "ボトルにカメラを向けて、産地、ぶどう品種、そしてヴィーニョ・ヴェルデの背景にあるストーリーをご覧ください。",
+      "botao": "カメラで体験する",
+      "demo": "デモを見る",
+      "aviso": "お酒は20歳になってから。"
+    }
   },
   "vinhos": [
     {
       "alvo": 0,
       "id": "afluente-alvarinho",
-      "nome": "Afluente Alvarinho",
-      "casta": "Alvarinho",
-      "regiao": "Monção e Melgaço (Vinho Verde)",
-      "frase": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
+      "nome": "Afluente Alvarinho 2024",
+      "casta": {
+        "pt": "Alvarinho",
+        "en": "Alvarinho",
+        "ja": "アルバリーニョ"
+      },
+      "regiao": {
+        "pt": "Monção e Melgaço (Vinho Verde)",
+        "en": "Monção e Melgaço (Vinho Verde)",
+        "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
+      },
+      "frase": {
+        "pt": "Um Alvarinho seco e tenso, de acidez firme e carácter mineral. Leve, direto e feito para se beber.",
+        "en": "A dry, tense Alvarinho with firm acidity and a mineral character. Light, direct and made for drinking.",
+        "ja": "引き締まった辛口のアルバリーニョ。しっかりとした酸とミネラル感があり、軽やかでまっすぐ、飲むためのワインです。"
+      },
       "video": "videos/afluente.mp4",
       "saberMais": "https://www.constantinoramos.pt/#afluente"
     },
@@ -32,58 +70,76 @@
       "id": "afluente-lafoes",
       "nome": "Afluente Lafões DOP 2024",
       "casta": "PREENCHER",
-      "regiao": "Lafões (DOP)",
-      "frase": "Vinho fermentado com um pé de cuba feito na vinha, respeitando o tempo eo lugar. Um branco austero, de acidez firme e caráter granítico, como a terra.",
+      "regiao": {
+        "pt": "Lafões (DOP)",
+        "en": "Lafões (PDO)",
+        "ja": "Lafões（DOP）"
+      },
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/afluente-lafoes.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#afluente-lafoes"
+      "saberMais": ""
     },
     {
       "alvo": 2,
       "id": "zafirah",
       "nome": "Zafirah",
-      "casta": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
-      "regiao": "Vinho Verde",
-      "frase": "Vinho de lote onde a casta Alvarelhão é rainha, mas bem secundada por Borraçal, Pedral, Espadeiro e um pouco de Vinhão. Uvas colhidas manualmente em pequenas caixas, com uma grande seleção logo na vinha.",
+      "casta": "PREENCHER",
+      "regiao": {
+        "pt": "Vinho Verde",
+        "en": "Vinho Verde",
+        "ja": "ヴィーニョ・ヴェルデ"
+      },
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/zafirah.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#zafirah"
+      "saberMais": ""
     },
     {
       "alvo": 3,
       "id": "zafirah-vinha-da-rocha",
       "nome": "Zafirah Vinha da Rocha",
-      "casta": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
-      "regiao": "Monção e Melgaço (Vinho Verde)",
-      "frase": "A “Vinha da Rocha” encontra-se na aldeia de Riba de Mouro e é um field blend de várias castas locais plantada a 200 metros de altitude. Numa zona com intensa exposição poente e solos de origem granítica é um local especial.",
+      "casta": "PREENCHER",
+      "regiao": {
+        "pt": "Monção e Melgaço (Vinho Verde)",
+        "en": "Monção e Melgaço (Vinho Verde)",
+        "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
+      },
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/zafirah-vinha-da-rocha.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#vinha-da-rocha"
+      "saberMais": ""
     },
     {
       "alvo": 4,
       "id": "juca-tinto",
-      "pergunta": "Que versão tens na mão?",
       "rotulo": "Juca Tinto",
       "cor": "#c0392b",
       "cor_viva": "vermelho",
       "nome": "Juca Tinto",
-      "casta": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
-      "regiao": "Monção",
-      "frase": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô. Foi este o mote para o início de mais esta aventura nos tintos de Monção.",
+      "casta": "PREENCHER",
+      "regiao": "PREENCHER",
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/juca-tinto.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#juca"
+      "saberMais": ""
     },
     {
       "alvo": 5,
       "id": "juca-loureiro",
-      "pergunta": "Que versão tens na mão?",
       "rotulo": "Juca Loureiro",
       "cor": "#1f6a9a",
       "cor_viva": "azul",
       "nome": "Juca Loureiro",
-      "casta": "Loureiro",
-      "regiao": "Sub-região Lima",
-      "frase": "Nariz direto e definido, dominado por notas cítricas de lima e limão, acompanhadas por um registo fresco de menta e um ligeiro toque de ananás. Na boca apresenta acidez vincada, com perfil fresco e tenso, onde sobressaem novamente os cítricos, suportados por nuances minerais de pedra molhada.",
+      "casta": {
+        "pt": "Loureiro",
+        "en": "Loureiro",
+        "ja": "ロウレイロ"
+      },
+      "regiao": {
+        "pt": "Sub-região Lima",
+        "en": "Lima sub-region",
+        "ja": "Lima地区"
+      },
+      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/juca-loureiro.mp4",
-      "saberMais": "https://www.constantinoramos.pt/#juca-loureiro"
+      "saberMais": ""
     }
   ]
 }
