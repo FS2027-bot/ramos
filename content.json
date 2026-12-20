@@ -69,7 +69,11 @@
       "alvo": 1,
       "id": "afluente-lafoes",
       "nome": "Afluente Lafões DOP 2024",
-      "casta": "PREENCHER",
+      "casta": {
+        "pt": "Alvarinho",
+        "en": "Alvarinho",
+        "ja": "アルバリーニョ"
+      },
       "regiao": {
         "pt": "No nariz revela notas florais e verdes, raspa de toranja, um ligeiro toque de cera e uma mineralidade marcada, com sensação de pedra molhada e um carácter austero. Na boca é muito fresco, com uma tensão bem definida e uma estrutura firme que lhe dá profundidade.",
         "en": "A fresh, restrained nose of grapefruit zest and austere, wet-stone minerality. The palate is direct and medium- to full-bodied, slightly chewy yet lifted by bright acidity. Very persistent, opening with charm.",
