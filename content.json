@@ -70,8 +70,8 @@
       "id": "afluente-lafoes",
       "nome": "Afluente Lafões DOP 2024",
       "casta": {
-        "pt": "Alvarinho",
-        "en": "Alvarinho",
+        "pt": "Arinto, Esgana Cão, Dona Branca",
+        "en": "Arinto, Esgana Cão, Dona Branca",
         "ja": "アルバリーニョ"
       },
       "regiao": {
@@ -87,7 +87,11 @@
       "alvo": 2,
       "id": "zafirah",
       "nome": "Zafirah",
-      "casta": "PREENCHER",
+      "casta": {
+        "pt": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "en": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "ja": "アルバリーニョ"
+      },
       "regiao": {
         "pt": "Vinho Verde",
         "en": "Vinho Verde",
@@ -100,8 +104,11 @@
     {
       "alvo": 3,
       "id": "zafirah-vinha-da-rocha",
-      "nome": "Zafirah Vinha da Rocha",
-      "casta": "PREENCHER",
+      "casta": {
+        "pt": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "en": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
+        "ja": "アルバリーニョ"
+      },
       "regiao": {
         "pt": "Monção e Melgaço (Vinho Verde)",
         "en": "Monção e Melgaço (Vinho Verde)",
@@ -118,7 +125,11 @@
       "cor": "#c0392b",
       "cor_viva": "vermelho",
       "nome": "Juca Tinto",
-      "casta": "PREENCHER",
+      "casta": {
+        "pt": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
+        "en": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
+        "ja": "アルバリーニョ"
+      },
       "regiao": "PREENCHER",
       "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
       "video": "videos/juca-tinto.mp4",
