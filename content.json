@@ -75,11 +75,15 @@
         "ja": "アルバリーニョ"
       },
       "regiao": {
-        "pt": "No nariz revela notas florais e verdes, raspa de toranja, um ligeiro toque de cera e uma mineralidade marcada, com sensação de pedra molhada e um carácter austero. Na boca é muito fresco, com uma tensão bem definida e uma estrutura firme que lhe dá profundidade.",
-        "en": "A fresh, restrained nose of grapefruit zest and austere, wet-stone minerality. The palate is direct and medium- to full-bodied, slightly chewy yet lifted by bright acidity. Very persistent, opening with charm.",
+        "pt": "Lafões, onde nasci e cresci, é a minha raiz, o lugar que me moldou.",
+        "en": "Lafões, where I was born and raised, is my root—the place that shaped me.",
         "ja": "Lafões（DOP）"
       },
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": {
+        "pt": "No nariz revela notas florais e verdes, raspa de toranja, um ligeiro toque de cera e uma mineralidade marcada, com sensação de pedra molhada e um carácter austero. Na boca é muito fresco, com uma tensão bem definida e uma estrutura firme que lhe dá profundidade.",
+        "en": "A fresh, restrained nose of grapefruit zest and austere, wet-stone minerality. The palate is direct and medium- to full-bodied, slightly chewy yet lifted by bright acidity. Very persistent, opening with charm.",
+        "ja": "引き締まった辛口のアルバリーニョ。しっかりとした酸とミネラル感があり、軽やかでまっすぐ、飲むためのワインです。"
+      },
       "video": "videos/afluente-lafoes.mp4",
       "saberMais": ""
     },
@@ -115,7 +119,11 @@
         "en": "Monção e Melgaço (Vinho Verde)",
         "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
       },
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": {
+        "pt": "A “Vinha da Rocha” encontra-se na aldeia de Riba de Mouro e é um field blend de várias castas locais plantada a 200 metros de altitude.",
+        "en": "Very fresh and taut with redcurrant and red cherry fruit with good acidity. Linear and precise with a supple, slightly sappy edge. Really pure and fine with lovely focus and delicacy. Nice precision here.",
+        "ja": "引き締まった辛口のアルバリーニョ。しっかりとした酸とミネラル感があり、軽やかでまっすぐ、飲むためのワインです。"
+      },
       "video": "videos/zafirah-vinha-da-rocha.mp4",
       "saberMais": ""
     },
@@ -131,8 +139,16 @@
         "en": "Brancelho, Cainho, Espadeiro, Vinhão, Borraçal",
         "ja": "アルバリーニョ"
       },
-      "regiao": "PREENCHER",
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "regiao": {
+        "pt": "Riba - Melgaço",
+        "en": "Riba - Melgaço",
+        "ja": "Monção e Melgaço（ヴィーニョ・ヴェルデ）"
+      },
+      "frase": {
+        "pt": "O JUCA era o Mestre da banda da aldeia de Riba de Mouro, o Juca fazia vinho, o Juca era o avô. Foi este o mote para o início de mais esta aventura nos tintos de Monção. Usando duas pequenas vinhas centenárias.",
+        "en": "JUCA was the bandmaster of the village of Riba de Mouro; JUCA made wine; JUCA was the grandfather. This served as the inspiration for the beginning of yet another adventure into the red wines of Monção, utilizing two small, century-old vineyards.",
+        "ja": "引き締まった辛口のアルバリーニョ。しっかりとした酸とミネラル感があり、軽やかでまっすぐ、飲むためのワインです。"
+      },
       "video": "videos/juca-tinto.mp4",
       "saberMais": ""
     },
@@ -153,7 +169,11 @@
         "en": "Lima sub-region",
         "ja": "Lima地区"
       },
-      "frase": "PREENCHER: frase de abertura, 1 a 2 linhas.",
+      "frase": {
+        "pt": "Loureiro proveniente de uma vinha com mais de 20 anos em Bertiandos, na margem direita do rio Lima. Maceração pelicular de cerca de 4h por forma a extrair mais componentes varietais da casta seguido de fermentação em inox por forma a promover e manter a pureza aromática da casta.",
+        "en": "Scented with classic Loureiro aromas of laurel plus a touch of pear. A subtle beauty of pure, scented fruit. Elegant, refined, creamy. Intense pear and laurel on the palate. Terrific wine with a sour-fresh finish. Pure, taut and intense.",
+        "ja": "引き締まった辛口のアルバリーニョ。しっかりとした酸とミネラル感があり、軽やかでまっすぐ、飲むためのワインです。"
+      },
       "video": "videos/juca-loureiro.mp4",
       "saberMais": ""
     }
