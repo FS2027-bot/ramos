@@ -108,10 +108,11 @@
       },
       "video": "videos/zafirah.mp4",
       "saberMais": ""
+    },
     {
       "alvo": 3,
       "id": "zafirah-vinha-da-rocha",
-      "nome": "zafirah-vinha-da-rocha",      
+      "nome": "zafirah-vinha-da-rocha",
       "casta": {
         "pt": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
         "en": "Alvarelhão, Borraçal, Cainho, Espadeiro, Vinhão",
@@ -182,3 +183,4 @@
     }
   ]
 }
+```[cite: 1]
